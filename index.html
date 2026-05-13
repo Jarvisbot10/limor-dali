@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Limor Dali — Energy Healing & Reiki | לימור דאלי - ריפוי אנרגטי</title>
+  <meta name="description" content="Limor Dali – Israeli Reiki and energy healing practitioner. Connect to the Light. Book a personal session today."/>
+  <meta property="og:title" content="Limor Dali — Energy Healing & Reiki"/>
+  <meta property="og:description" content="Reiki, life balance and energy healing with Limor Dali, Israel."/>
+  <meta property="og:url" content="https://jarvisbot10.github.io/limor-dali/"/>
+  <meta property="og:type" content="website"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --lavender: #9B8EC4;
+      --sage: #8FAF8F;
+      --gold: #C9A96E;
+      --cream: #FAF7F2;
+      --dark: #3A3550;
+      --text: #4A4560;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Lato',sans-serif; background:var(--cream); color:var(--text); }
+    [dir="rtl"] { font-family:'Lato',sans-serif; }
+
+    /* NAV */
+    nav {
+      position:sticky; top:0; z-index:999;
+      background:rgba(250,247,242,0.95); backdrop-filter:blur(8px);
+      padding:1rem 2rem; display:flex; align-items:center; justify-content:space-between;
+      box-shadow:0 2px 16px rgba(155,142,196,0.12);
+    }
+    .nav-brand { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--dark); font-weight:700; }
+    .nav-links { display:flex; gap:1.5rem; align-items:center; }
+    .nav-links a { text-decoration:none; color:var(--text); font-size:0.9rem; transition:color 0.3s; }
+    .nav-links a:hover { color:var(--lavender); }
+    .lang-toggle { display:flex; gap:0.4rem; }
+    .lang-btn {
+      padding:0.3rem 0.8rem; border:2px solid var(--lavender); border-radius:20px;
+      background:transparent; cursor:pointer; font-size:0.85rem; color:var(--lavender);
+      transition:all 0.3s;
+    }
+    .lang-btn.active { background:var(--lavender); color:#fff; }
+
+    /* HERO */
+    .hero {
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      text-align:center; padding:4rem 2rem;
+      background: linear-gradient(135deg, #EEE8F8 0%, #E8F0E8 50%, #FDF6EC 100%);
+      position:relative; overflow:hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; top:-50%; left:-50%;
+      width:200%; height:200%;
+      background: radial-gradient(ellipse at 30% 40%, rgba(155,142,196,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 60%, rgba(143,175,143,0.12) 0%, transparent 60%);
+      animation: float 8s ease-in-out infinite alternate;
+    }
+    @keyframes float { from{transform:translate(0,0);} to{transform:translate(2%,1.5%);} }
+    .hero-inner { position:relative; max-width:700px; }
+    .hero-subtitle { font-size:0.95rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--sage); margin-bottom:1rem; font-weight:700; }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(3rem,8vw,5rem); color:var(--dark); line-height:1.1; margin-bottom:0.5rem; }
+    .hero-tagline { font-size:1.3rem; color:var(--lavender); font-style:italic; margin:1rem 0 2rem; font-family:'Playfair Display',serif; }
+    .hero-desc { font-size:1rem; line-height:1.8; color:var(--text); margin-bottom:2.5rem; max-width:500px; margin-inline:auto; }
+    .btn-primary {
+      display:inline-block; padding:1rem 2.5rem;
+      background:linear-gradient(135deg,var(--lavender),var(--gold));
+      color:#fff; text-decoration:none; border-radius:50px;
+      font-size:1rem; font-weight:700; letter-spacing:0.05em;
+      transition:transform 0.3s, box-shadow 0.3s;
+      box-shadow:0 4px 20px rgba(155,142,196,0.4);
+    }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(155,142,196,0.5); }
+
+    /* SECTIONS */
+    section { padding:5rem 2rem; }
+    .section-inner { max-width:1100px; margin:0 auto; }
+    .section-label { font-size:0.8rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:0.5rem; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); color:var(--dark); margin-bottom:1.5rem; }
+    .section-text { font-size:1.05rem; line-height:1.9; color:var(--text); max-width:700px; }
+
+    /* ABOUT */
+    #about { background:#fff; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .about-visual {
+      height:400px; border-radius:20px;
+      background:linear-gradient(135deg, #EEE8F8, #E8F0E8);
+      display:flex; align-items:center; justify-content:center;
+      font-size:6rem; color:var(--lavender);
+    }
+    @media(max-width:768px){ .about-grid{grid-template-columns:1fr;} .about-visual{height:220px;} }
+
+    /* SERVICES */
+    #services { background:var(--cream); }
+    .cards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:2.5rem; }
+    .card {
+      background:#fff; border-radius:16px; padding:2rem;
+      box-shadow:0 4px 20px rgba(155,142,196,0.1);
+      transition:transform 0.3s, box-shadow 0.3s;
+      border-top:4px solid var(--lavender);
+    }
+    .card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(155,142,196,0.2); }
+    .card-icon { font-size:2.2rem; margin-bottom:1rem; }
+    .card h3 { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--dark); margin-bottom:0.5rem; }
+    .card-he h3, .card-he p { display:none; }
+    .card p { font-size:0.95rem; line-height:1.7; color:var(--text); }
+
+    /* TESTIMONIALS */
+    #testimonials { background:#fff; }
+    .testi-note { font-size:0.8rem; color:#aaa; margin-bottom:2rem; font-style:italic; }
+    .testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .testi-card {
+      background:var(--cream); border-radius:16px; padding:2rem;
+      border-left:4px solid var(--gold); position:relative;
+    }
+    [dir="rtl"] .testi-card { border-left:none; border-right:4px solid var(--gold); }
+    .testi-card::before { content:'"'; font-size:4rem; color:var(--lavender); opacity:0.3; position:absolute; top:0.5rem; left:1rem; font-family:'Playfair Display',serif; }
+    [dir="rtl"] .testi-card::before { left:auto; right:1rem; }
+    .testi-card p { font-size:0.95rem; line-height:1.8; font-style:italic; margin-bottom:1rem; }
+    .testi-name { font-weight:700; color:var(--lavender); font-size:0.9rem; }
+
+    /* SOCIAL */
+    #social { background:var(--cream); }
+    .social-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; margin-top:2rem; }
+    .social-card {
+      background:#fff; border-radius:16px; padding:1.5rem;
+      text-align:center; text-decoration:none; color:var(--text);
+      box-shadow:0 4px 16px rgba(0,0,0,0.06);
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .social-card:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,0.1); }
+    .social-card i { font-size:2rem; margin-bottom:0.7rem; display:block; }
+    .social-card span { font-size:0.9rem; font-weight:700; }
+    .s-insta i { color:#E1306C; }
+    .s-fb i { color:#1877F2; }
+    .s-tiktok i { color:#000; }
+    .s-wa i { color:#25D366; }
+
+    /* CONTACT */
+    #contact { background:#fff; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-top:2rem; }
+    @media(max-width:768px){ .contact-grid{grid-template-columns:1fr;} }
+    .contact-info { display:flex; flex-direction:column; gap:1rem; }
+    .contact-item { display:flex; align-items:center; gap:1rem; }
+    .contact-item i { font-size:1.3rem; color:var(--lavender); width:24px; }
+    .contact-item a { color:var(--text); text-decoration:none; }
+    .contact-item a:hover { color:var(--lavender); }
+    .wa-btn {
+      display:inline-flex; align-items:center; gap:0.7rem;
+      margin-top:1rem; padding:0.9rem 2rem;
+      background:#25D366; color:#fff; border-radius:50px;
+      text-decoration:none; font-weight:700;
+      transition:transform 0.3s;
+    }
+    .wa-btn:hover { transform:translateY(-2px); }
+    form { display:flex; flex-direction:column; gap:1rem; }
+    form input, form textarea {
+      padding:0.9rem 1.2rem; border:2px solid #e8e0f0; border-radius:10px;
+      font-family:'Lato',sans-serif; font-size:1rem; background:var(--cream);
+      transition:border-color 0.3s;
+    }
+    form input:focus, form textarea:focus { outline:none; border-color:var(--lavender); }
+    form textarea { min-height:130px; resize:vertical; }
+    form button {
+      padding:1rem; background:linear-gradient(135deg,var(--lavender),var(--gold));
+      color:#fff; border:none; border-radius:50px; font-size:1rem; font-weight:700;
+      cursor:pointer; transition:transform 0.3s;
+    }
+    form button:hover { transform:translateY(-2px); }
+
+    /* FOOTER */
+    footer { background:var(--dark); color:rgba(255,255,255,0.7); text-align:center; padding:2rem; font-size:0.9rem; }
+    footer a { color:var(--lavender); text-decoration:none; }
+
+    /* FADE IN */
+    .fade-in { opacity:0; transform:translateY(20px); transition:opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    /* HIDDEN LANG */
+    .en { display:block; }
+    .he { display:none; }
+    [lang="he"] .en { display:none; }
+    [lang="he"] .he { display:block; }
+    [lang="he"] .en-inline { display:none; }
+    [lang="he"] .he-inline { display:inline; }
+    .he-inline { display:none; }
+    .en-inline { display:inline; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="en-inline">Limor Dali</span>
+    <span class="he-inline">לימור דאלי</span>
+  </div>
+  <div class="nav-links">
+    <a href="#about"><span class="en-inline">About</span><span class="he-inline">אודות</span></a>
+    <a href="#services"><span class="en-inline">Services</span><span class="he-inline">שירותים</span></a>
+    <a href="#testimonials"><span class="en-inline">Reviews</span><span class="he-inline">המלצות</span></a>
+    <a href="#contact"><span class="en-inline">Contact</span><span class="he-inline">צור קשר</span></a>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('he')">עברית</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner fade-in">
+    <p class="hero-subtitle"><span class="en">Energy Healing · Israel</span><span class="he">ריפוי אנרגטי · ישראל</span></p>
+    <h1>Limor Dali<br><span class="he" style="display:none">לימור דאלי</span></h1>
+    <p class="hero-tagline">
+      <span class="en">Connect to the Light</span>
+      <span class="he">להתחבר לאור</span>
+    </p>
+    <p class="hero-desc">
+      <span class="en">Reiki practitioner &amp; life balance therapist. Guiding you toward inner peace, emotional harmony, and wholeness.</span>
+      <span class="he">מטפלת רייקי ואיזון חיים. מובילה אותך לשלווה פנימית, הרמוניה רגשית ושלמות.</span>
+    </p>
+    <a href="#contact" class="btn-primary">
+      <span class="en">Book a Session</span>
+      <span class="he">קבעי טיפול</span>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner about-grid">
+    <div class="fade-in">
+      <p class="section-label"><span class="en">About</span><span class="he">אודות</span></p>
+      <h2 class="section-title"><span class="en">The Healer Behind the Light</span><span class="he">המטפלת מאחורי האור</span></h2>
+      <p class="section-text en">
+        Limor Dali is an Israeli energy healer specializing in Reiki and life balance therapy. Her practice is rooted in the belief that true healing comes from aligning the body's natural energy flow. With compassion and intuition, she guides her clients toward inner peace, emotional balance, and physical wellbeing — one session at a time.
+      </p>
+      <p class="section-text he">
+        לימור דאלי היא מטפלת אנרגטית ישראלית המתמחה בשיטת הרייקי ואיזון חיים. הגישה שלה מבוססת על האמונה שריפוי אמיתי מגיע מהתאמת האנרגיה הטבעית של הגוף. בחמלה ואינטואיציה, היא מנחה את מטופליה לשלווה פנימית, איזון רגשי ורווחה גופנית — טיפול אחד בכל פעם.
+      </p>
+    </div>
+    <div class="about-visual fade-in">🌸</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-label"><span class="en">Services &amp; Courses</span><span class="he">שירותים וקורסים</span></p>
+    <h2 class="section-title"><span class="en">What I Offer</span><span class="he">מה אני מציעה</span></h2>
+    <div class="cards-grid">
+      <div class="card fade-in">
+        <div class="card-icon">✨</div>
+        <h3 class="en">Reiki Healing Session</h3>
+        <h3 class="he">טיפול רייקי</h3>
+        <p class="en">A personal 60-minute energy healing session to restore balance and harmony.</p>
+        <p class="he">טיפול אנרגטי אישי של 60 דקות להחזרת האיזון וההרמוניה.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">⚖️</div>
+        <h3 class="en">Life Balance Therapy</h3>
+        <h3 class="he">טיפול איזון חיים</h3>
+        <p class="en">Holistic session addressing mental, emotional, and physical energy balance.</p>
+        <p class="he">טיפול הוליסטי המתמקד באיזון האנרגיה הנפשית, הרגשית והגופנית.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🌐</div>
+        <h3 class="en">Distance Healing</h3>
+        <h3 class="he">ריפוי מרחוק</h3>
+        <p class="en">Remote energy session from the comfort of your home — distance is no barrier.</p>
+        <p class="he">טיפול אנרגטי מרחוק מנוחת ביתך — המרחק אינו מכשול.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">📚</div>
+        <h3 class="en">Reiki Level 1 Course</h3>
+        <h3 class="he">קורס רייקי רמה 1</h3>
+        <p class="en">Learn the foundations of Reiki healing — open your energy channels.</p>
+        <p class="he">למדי את יסודות הרייקי — פתחי את ערוצי האנרגיה שלך.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🔮</div>
+        <h3 class="en">Reiki Level 2 Course</h3>
+        <h3 class="he">קורס רייקי רמה 2</h3>
+        <p class="en">Deepen your Reiki practice with advanced techniques and distant healing symbols.</p>
+        <p class="he">העמיקי את תרגול הרייקי עם טכניקות מתקדמות וסמלי ריפוי מרחוק.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🌿</div>
+        <h3 class="en">Group Workshop</h3>
+        <h3 class="he">סדנה קבוצתית</h3>
+        <p class="en">Group energy healing workshop — a shared journey toward light and balance.</p>
+        <p class="he">סדנת ריפוי אנרגטי קבוצתית — מסע משותף לאור ולאיזון.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <p class="section-label"><span class="en">Testimonials</span><span class="he">המלצות</span></p>
+    <h2 class="section-title"><span class="en">What People Say</span><span class="he">מה אומרים עלי</span></h2>
+    <p class="testi-note"><span class="en">Illustrative examples</span><span class="he">דוגמאות להמחשה</span></p>
+    <div class="testi-grid">
+      <div class="testi-card fade-in">
+        <p class="en">"After just two sessions with Limor, I felt a sense of calm I hadn't experienced in years. Her energy is incredibly gentle and healing."</p>
+        <p class="he">"אחרי שני טיפולים עם לימור, הרגשתי שלווה שלא חשתי שנים. האנרגיה שלה עדינה ומרפאה להפליא."</p>
+        <div class="testi-name">— <span class="en">Maya, Tel Aviv</span><span class="he">מאיה, תל אביב</span></div>
+      </div>
+      <div class="testi-card fade-in">
+        <p class="en">"Limor has a true gift. The life balance session helped me realign my priorities and find inner peace during a very difficult period."</p>
+        <p class="he">"ללימור יש מתנה אמיתית. טיפול איזון החיים עזר לי לכוון מחדש את הסדרי העדיפויות ולמצוא שלווה בתקופה קשה."</p>
+        <div class="testi-name">— <span class="en">Noa, Haifa</span><span class="he">נועה, חיפה</span></div>
+      </div>
+      <div class="testi-card fade-in">
+        <p class="en">"I was sceptical at first, but the distance healing session left me feeling lighter and more energised than I'd felt in months. Highly recommend."</p>
+        <p class="he">"הייתי סקפטית בהתחלה, אבל טיפול הריפוי מרחוק גרם לי להרגיש קלה ומלאת אנרגיה יותר מחודשים. ממליצה בחום."</p>
+        <div class="testi-name">— <span class="en">Shira, Jerusalem</span><span class="he">שירה, ירושלים</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="section-inner">
+    <p class="section-label"><span class="en">Follow Along</span><span class="he">עקבי אחריי</span></p>
+    <h2 class="section-title"><span class="en">Find Me Online</span><span class="he">מצאי אותי ברשת</span></h2>
+    <div class="social-grid">
+      <a href="https://www.instagram.com/limordali" target="_blank" class="social-card s-insta">
+        <i class="fa-brands fa-instagram"></i>
+        <span>Instagram</span>
+      </a>
+      <a href="https://www.facebook.com/limor.dali/" target="_blank" class="social-card s-fb">
+        <i class="fa-brands fa-facebook"></i>
+        <span>Facebook</span>
+      </a>
+      <a href="https://www.tiktok.com/@limordali" target="_blank" class="social-card s-tiktok">
+        <i class="fa-brands fa-tiktok"></i>
+        <span>TikTok</span>
+      </a>
+      <a href="https://wa.me/9720504011025" target="_blank" class="social-card s-wa">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label"><span class="en">Get in Touch</span><span class="he">צרי קשר</span></p>
+    <h2 class="section-title"><span class="en">Book a Session</span><span class="he">קבעי טיפול</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <div class="contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span><span class="en">Israel</span><span class="he">ישראל</span></span>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-instagram"></i>
+          <a href="https://www.instagram.com/limordali" target="_blank">@limordali</a>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-facebook"></i>
+          <a href="https://www.facebook.com/limor.dali/" target="_blank"><span class="en">Limor Dali on Facebook</span><span class="he">לימור דאלי בפייסבוק</span></a>
+        </div>
+        <a href="https://wa.me/9720504011025" target="_blank" class="wa-btn">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span class="en">Chat on WhatsApp</span>
+          <span class="he">שלחי הודעה בוואטסאפ</span>
+        </a>
+      </div>
+      <form class="fade-in" onsubmit="return false;">
+        <input type="text" placeholder-en="Your Name" placeholder-he="שמך" />
+        <input type="email" placeholder-en="Email Address" placeholder-he="כתובת אימייל" />
+        <textarea placeholder-en="Your message..." placeholder-he="הודעתך..."></textarea>
+        <button type="submit">
+          <span class="en">Send Message</span>
+          <span class="he">שלחי הודעה</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Limor Dali · לימור דאלי &nbsp;|&nbsp; <a href="https://www.instagram.com/limordali" target="_blank">@limordali</a></p>
+  <p style="margin-top:0.5rem; font-size:0.8rem; opacity:0.6;">
+    <span class="en">Energy Healing &amp; Reiki · Israel</span>
+    <span class="he">ריפוי אנרגטי ורייקי · ישראל</span>
+  </p>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+
+    // Update form placeholders
+    document.querySelectorAll('[placeholder-en]').forEach(el => {
+      el.placeholder = lang === 'he' ? el.getAttribute('placeholder-he') : el.getAttribute('placeholder-en');
+    });
+
+    // Show/hide hero h1 Hebrew
+    const h1 = document.querySelector('.hero h1');
+    if (lang === 'he') {
+      h1.innerHTML = 'לימור דאלי';
+    } else {
+      h1.innerHTML = 'Limor Dali';
+    }
+  }
+
+  // Init placeholders
+  setLang('en');
+
+  // Fade in observer
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
